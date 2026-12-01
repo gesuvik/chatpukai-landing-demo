@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Chatpukai reúne conversaciones, flujos, plantillas y operación de equipos en un mismo sistema.">
+  <title>Chatpukai — Operación sobre conversaciones</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/swiper-12.2.0.min.css">
+  <link rel="stylesheet" href="vendor/splide-core-4.1.4.min.css">
+  <link rel="stylesheet" href="app.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#producto">Saltar al producto</a>
+
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-rows">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="preloader-brand">chatpukai</div>
+    <output id="preloader-percent" class="preloader-percent">0</output>
+  </div>
+
+  <canvas id="ascii-field" class="ascii-field" aria-hidden="true"></canvas>
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <div class="cursor-copy"><span>EXPLORAR ·</span><span>EXPLORAR ·</span><span>EXPLORAR ·</span><span>EXPLORAR ·</span></div>
+  </div>
+
+  <header id="site-nav" class="site-nav nav-on-dark">
+    <div class="nav-inner">
+      <a class="wordmark" href="#inicio" aria-label="Chatpukai, inicio">chatpukai</a>
+      <nav class="nav-segment" aria-label="Principal">
+        <a href="#producto">Producto</a>
+        <a href="#superficies">Superficies</a>
+        <a href="#sistema">Sistema</a>
+        <a href="#operacion">Operación</a>
+      </nav>
+      <a class="nav-cta" href="#producto"><span class="status-dot" aria-hidden="true"></span>Conocerlo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span class="sr-only">Abrir menú</span></button>
+    </div>
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav aria-label="Móvil"><a href="#producto">Producto</a><a href="#superficies">Superficies</a><a href="#sistema">Sistema</a><a href="#operacion">Operación</a></nav>
+      <p>Conversaciones, flujos y operación en una sola superficie.</p>
+    </div>
+    <noscript>
+      <details class="noscript-menu">
+        <summary>Menú</summary>
+        <nav aria-label="Navegación sin JavaScript"><a href="#producto">Producto</a><a href="#superficies">Superficies</a><a href="#sistema">Sistema</a><a href="#operacion">Operación</a></nav>
+      </details>
+    </noscript>
+  </header>
+
+  <main id="inicio" class="page-shell">
+    <section id="hero" class="hero theme-dark" aria-label="Presentación de Chatpukai" data-nav-theme="dark">
+      <div id="hero-slider" class="hero-slider">
+        <article class="hero-slide is-active" data-slide="0" data-name="Creador de flujos in-app" data-copy="Diseña, simula y publica workflows deterministas para tus chats." data-thumb="assets/media/flow-board.webp">
+          <div class="scene scene-flow">
+            <div class="flow-stage-grid" aria-hidden="true"></div>
+            <div class="flow-panel-back" aria-hidden="true"></div>
+            <img class="scene-primary flow-board" src="assets/media/flow-board.webp" alt="Lienzo de flujos nativos con condiciones, acciones y esperas" width="1800" height="1050" fetchpriority="high">
+            <div class="flow-node-ghost ghost-a" aria-hidden="true">ASIGNAR EQUIPO</div>
+            <div class="flow-node-ghost ghost-b" aria-hidden="true">ESPERAR HORARIO</div>
+            <div class="flow-cable cable-a" aria-hidden="true"></div>
+            <div class="flow-cable cable-b" aria-hidden="true"></div>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide="1" data-name="Plantillas y difusiones" data-copy="Administra tus plantillas de WhatsApp y lanza campañas en simples pasos." data-thumb="assets/media/templates-light.webp">
+          <div class="scene scene-template">
+            <div class="template-ring ring-a" aria-hidden="true"></div>
+            <div class="template-ring ring-b" aria-hidden="true"></div>
+            <div class="template-ribbon ribbon-a" aria-hidden="true"></div>
+            <div class="template-ribbon ribbon-b" aria-hidden="true"></div>
+            <div class="screen-shell template-shell"><img class="scene-primary" src="assets/media/templates-light.webp" alt="Editor de plantillas de WhatsApp de Chatpukai" width="1440" height="900"></div>
+            <div class="template-chip chip-one" aria-hidden="true">HUELLA VIGENTE</div>
+            <div class="template-chip chip-two" aria-hidden="true">REVISIÓN ACTUAL</div>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide="2" data-name="Trabajo medible" data-copy="Asignaciones, prioridades y tiempos de respuesta para observar el rendimiento de tu equipo." data-thumb="assets/media/analytics.webp">
+          <div class="scene scene-analytics">
+            <div class="analytics-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="screen-shell analytics-shell"><img class="scene-primary" src="assets/media/analytics.webp" alt="Panel de analítica de trabajo de Chatpukai" width="1440" height="900"></div>
+            <div class="analytics-orbit orbit-a" aria-hidden="true"></div>
+            <div class="analytics-orbit orbit-b" aria-hidden="true"></div>
+            <div class="metric-float metric-one" aria-hidden="true"><strong>41</strong><span>mensajes</span></div>
+            <div class="metric-float metric-two" aria-hidden="true"><strong>11</strong><span>asignadas</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-bottom">
+        <div class="hero-title-window">
+          <div id="hero-title-track" class="hero-title-track">
+            <div class="hero-title-item"><h1>Creador de flujos in-app</h1><p>Diseña, simula y publica workflows deterministas para tus chats.</p></div>
+            <div class="hero-title-item"><h2>Plantillas y difusiones</h2><p>Administra tus plantillas de WhatsApp y lanza campañas en simples pasos.</p></div>
+            <div class="hero-title-item"><h2>Trabajo medible</h2><p>Asignaciones, prioridades y tiempos de respuesta para observar el rendimiento de tu equipo.</p></div>
+          </div>
+        </div>
+        <div id="hero-dots" class="hero-dots" aria-label="Elegir escena"></div>
+      </div>
+      <button id="hero-next" class="hero-next" type="button" aria-label="Ver la siguiente escena">
+        <span>Lo siguiente</span>
+        <strong id="hero-next-name">Plantillas y difusiones</strong>
+        <span class="next-thumb"><img id="hero-next-thumb" src="assets/media/templates-light.webp" alt=""></span>
+      </button>
+      <button id="hero-prev" class="hero-prev" type="button" aria-label="Ver la escena anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    </section>
+
+    <section id="producto" class="statement theme-dark" data-nav-theme="dark">
+      <div class="statement-inner">
+        <h2 data-split="lines">Recibes conversaciones de varios canales.<br>Tu equipo las responde <em>en un solo lugar.</em></h2>
+        <div class="statement-side">
+          <p>Chatpukai reúne atención, asignaciones, flujos nativos, plantillas y seguimiento operativo para mejorar la atención a clientes de tu negocio.</p>
+          <a class="text-link" href="#superficies">Ver las superficies<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="superficies" class="work-section theme-light" data-nav-theme="light">
+      <header class="work-intro">
+        <div><h2 data-split="lines">Agiliza tus conversaciones con clientes,<br>brinda soporte rápido, y mejora tiempos de respuesta.</h2></div>
+        <div><p>Tu equipo tiene a mano el contexto necesario; atributos de contacto, atributos de conversación e historial de interacciones pasadas.</p><a class="text-link dark" href="#sistema">Cómo se conecta<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div>
+      </header>
+
+      <div class="work-columns">
+        <div class="work-column work-column-a">
+          <article class="work-card" data-cursor="VER SUPERFICIE" data-border="#5f9f74">
+            <figure class="work-media media-flow"><img src="assets/media/flow-board.webp" alt="Constructor de flujos nativos" width="1800" height="1050"></figure>
+            <div class="work-meta"><div><span>[FLUJOS NATIVOS]</span><span>[SIMULACIÓN]</span><span>[HISTORIAL]</span></div><b>OPERACIÓN PROPIA</b></div>
+            <h3>Diseñá el recorrido. Probalo sin ejecutar. Publicalo cuando esté listo.</h3>
+          </article>
+          <article class="work-card narrow" data-cursor="VER SUPERFICIE" data-border="#6872ab">
+            <figure class="work-media media-work"><img src="assets/media/work-panel.webp" alt="Panel de trabajo y prioridades" width="1440" height="900"></figure>
+            <div class="work-meta"><div><span>[ASIGNACIONES]</span><span>[PRIORIDAD]</span></div><b>TRABAJO DIARIO</b></div>
+            <h3>Cada agente ve qué tiene abierto, qué espera respuesta y qué urge primero.</h3>
+          </article>
+          <article class="work-card wide" data-cursor="VER SUPERFICIE" data-border="#3b7a57">
+            <figure class="work-media media-dark"><img src="assets/media/inbox-dark.webp" alt="Bandeja compartida en modo oscuro" width="1728" height="1050"></figure>
+            <div class="work-meta"><div><span>[BANDEJA]</span><span>[EQUIPOS]</span><span>[CONTEXTO]</span></div><b>CLARO / OSCURO</b></div>
+            <h3>La conversación, la ficha del contacto y las acciones del equipo permanecen juntas.</h3>
+          </article>
+        </div>
+        <div class="work-column work-column-b">
+          <article class="work-card wide" data-cursor="VER SUPERFICIE" data-border="#3b7a57">
+            <figure class="work-media media-template"><img src="assets/media/templates-light.webp" alt="Editor de plantillas WhatsApp" width="1440" height="900"></figure>
+            <div class="work-meta"><div><span>[WHATSAPP]</span><span>[PLANTILLAS]</span><span>[REVISIÓN]</span></div><b>PROTEGIDO</b></div>
+            <h3>Modera el contenido de tus redes sociales, atiende casos aislados.</h3>
+          </article>
+          <article class="work-card" data-cursor="VER SUPERFICIE" data-border="#5f9f74">
+            <figure class="work-media media-analytics"><img src="assets/media/analytics.webp" alt="Analítica de agentes y conversaciones" width="1440" height="900"></figure>
+            <div class="work-meta"><div><span>[ANALÍTICA]</span><span>[AGENTES]</span></div><b>7 DÍAS</b></div>
+            <h3>Mensajes, conversaciones y distribución del trabajo sin salir de la bandeja.</h3>
+          </article>
+          <article class="work-card narrow" data-cursor="VER SUPERFICIE" data-border="#6872ab">
+            <figure class="work-media media-reports"><img src="assets/media/reports.webp" alt="Reportes operativos" width="1728" height="1050"></figure>
+            <div class="work-meta"><div><span>[REPORTES]</span><span>[SLA]</span><span>[CUENTAS]</span></div><b>COMMUNITYOPS</b></div>
+            <h3>El estado operativo se vuelve revisable, con límites y pendientes explícitos.</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sistema" class="system-section theme-dark" data-nav-theme="dark">
+      <div class="system-copy"><div><h2>Una sola superficie.<br><em>Muchas capas de trabajo.</em></h2></div><p>Bandeja, routing, flujos, plantillas, campañas, redes sociales, reportes y empresas.</p></div>
+      <div class="system-stage">
+        <div class="system-visuals" aria-hidden="true">
+          <figure class="system-visual is-active" data-visual="0"><img src="assets/media/inbox-light.webp" alt=""></figure>
+          <figure class="system-visual" data-visual="1"><img src="assets/media/work-panel.webp" alt=""></figure>
+          <figure class="system-visual" data-visual="2"><img src="assets/media/flow-board.webp" alt=""></figure>
+          <figure class="system-visual" data-visual="3"><img src="assets/media/templates-dark.webp" alt=""></figure>
+          <figure class="system-visual" data-visual="4"><img src="assets/media/analytics.webp" alt=""></figure>
+          <figure class="system-visual" data-visual="5"><img src="assets/media/reports.webp" alt=""></figure>
+          <figure class="system-visual" data-visual="6"><img src="assets/media/contacts.webp" alt=""></figure>
+          <div class="system-caption"><span>Chatpukai</span><strong id="system-caption">Bandeja compartida</strong></div>
+        </div>
+        <div class="system-list-wrap">
+          <span id="moving-marker" class="moving-marker" aria-hidden="true"></span>
+          <ol id="system-list" class="system-list">
+            <li class="is-active" data-index="0">Bandeja compartida</li>
+            <li data-index="1">Asignación y prioridades</li>
+            <li data-index="2">Flujos nativos</li>
+            <li data-index="3">Plantillas y campañas</li>
+            <li data-index="4">Analítica de equipo</li>
+            <li data-index="5">SLA y operación</li>
+            <li data-index="6">Contactos y empresas</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="operacion" class="process-section theme-dark" data-nav-theme="dark">
+      <div class="process-heading"><h2 data-split="lines">Tres estados.<br>Un equipo. De punta a punta.</h2></div>
+      <article class="phase-panel phase-prepare">
+        <div class="phase-left"><span>PASO (1)</span><h3>Preparar</h3><figure><img src="assets/media/flow-board.webp" alt="Fragmento de un flujo antes de publicarse"></figure></div>
+        <p>Canales, equipos, políticas y flujos listos antes del primer mensaje.</p>
+      </article>
+      <article class="phase-panel phase-operate">
+        <div class="phase-left"><span>PASO (2)</span><h3>Operar</h3><figure><img src="assets/media/work-panel.webp" alt="Panel de conversaciones asignadas"></figure></div>
+        <p>La conversación llega, se asigna y conserva el contexto que el equipo necesita.</p>
+      </article>
+      <article class="phase-panel phase-measure">
+        <div class="phase-left"><span>PASO (3)</span><h3>Medir</h3><figure><img src="assets/media/analytics.webp" alt="Analítica de actividad del equipo"></figure></div>
+        <p>Estados, tiempos, carga y entregas quedan visibles para la próxima decisión.</p>
+      </article>
+    </section>
+
+    <section id="prueba" class="proof-section theme-dark" data-nav-theme="dark">
+      <header class="proof-heading"><h2>Moldeado por equipos que<br>ya venden y atienden.</h2><p>Las necesidades de tres divisiones de CarShow fueron empujando el producto en direcciones distintas.</p></header>
+      <div class="swiper proof-swiper" aria-label="Contextos operativos">
+        <div class="swiper-wrapper">
+          <article class="swiper-slide proof-card"><div class="proof-poster poster-sorteos"><span>CS</span><b>SORTEOS</b><i>alto volumen</i></div><div class="proof-content"><strong>CarShow Sorteos</strong><mark>DIFUSIONES</mark><p>La necesidad de preparar y observar envíos masivos empujó las optimizaciones de volumen y entrega.</p><small>Campañas · estados · recuperación</small></div></article>
+          <article class="swiper-slide proof-card"><div class="proof-poster poster-equip"><span>CE</span><b>EQUIPAMIENTOS</b><i>retail</i></div><div class="proof-content"><strong>Car Show Equipamientos</strong><mark>ATENCIÓN</mark><p>Consultas de productos, disponibilidad y retiro necesitan contexto compartido entre personas y turnos.</p><small>Bandeja · contactos · seguimiento</small></div></article>
+          <article class="swiper-slide proof-card"><div class="proof-poster poster-motors"><span>M</span><b>MOTORS</b><i>crm</i></div><div class="proof-content"><strong>CarShow Motors</strong><mark>PRIMER CRM</mark><p>La concesionaria eligió Chatpukai para organizar conversaciones comerciales en una instalación nueva.</p><small>Ventas · asignación · empresas</small></div></article>
+          <article class="swiper-slide proof-card"><div class="proof-poster poster-sales"><span>VT</span><b>VENTAS</b><i>equipo</i></div><div class="proof-content"><strong>Trabajo comercial</strong><mark>PRIORIDAD</mark><p>Las conversaciones abiertas y pendientes se ordenan para que el equipo sepa qué requiere acción.</p><small>Agentes · equipos · capacidad</small></div></article>
+          <article class="swiper-slide proof-card"><div class="proof-poster poster-ops"><span>OP</span><b>OPERACIÓN</b><i>control</i></div><div class="proof-content"><strong>Operaciones</strong><mark>REVISIÓN</mark><p>Los contratos, límites y estados desconocidos permanecen visibles en lugar de fingir una capacidad completa.</p><small>SLA · auditoría · reportes</small></div></article>
+        </div>
+      </div>
+      <div class="proof-controls"><button id="proof-prev" type="button" aria-label="Contexto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="proof-next" type="button" aria-label="Contexto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    </section>
+
+    <section id="alcance" class="breadth-section theme-dark" data-nav-theme="dark">
+      <div class="breadth-head"><h2>Lo que vive<br>dentro del sistema.</h2><p>Canales, trabajo, operación y control sobre una misma cuenta.</p></div>
+      <div class="splide module-marquee" aria-label="Módulos de Chatpukai"><div class="splide__track"><ul class="splide__list"><li class="splide__slide">BANDEJA</li><li class="splide__slide">FLUJOS NATIVOS</li><li class="splide__slide">PLANTILLAS</li><li class="splide__slide">CAMPAÑAS</li><li class="splide__slide">AGENTES</li><li class="splide__slide">SLA</li><li class="splide__slide">REPORTES</li><li class="splide__slide">EMPRESAS</li></ul></div></div>
+      <div class="module-grid">
+        <div><img src="assets/media/channel-whatsapp.png" alt=""><span>WhatsApp</span></div><div><img src="assets/media/channel-instagram.png" alt=""><span>Instagram</span></div><div><img src="assets/media/channel-facebook.png" alt=""><span>Messenger</span></div><div><img src="assets/media/channel-email.png" alt=""><span>Email</span></div><div><img src="assets/media/channel-website.png" alt=""><span>Web</span></div><div><img src="assets/media/channel-telegram.png" alt=""><span>Telegram</span></div><div><img src="assets/media/channel-api.png" alt=""><span>API</span></div>
+        <div><b>Asignaciones</b></div><div><b>Equipos</b></div><div><b>Prioridades</b></div><div><b>Etiquetas</b></div><div><b>Contactos</b></div><div><b>Empresas</b></div><div><b>Búsqueda</b></div>
+        <div><b>Eventos</b></div><div><b>Condiciones</b></div><div><b>Acciones</b></div><div><b>Esperas</b></div><div><b>Variables</b></div><div><b>Simulación</b></div><div><b>Historial</b></div>
+        <div><b>Plantillas</b></div><div><b>Difusiones</b></div><div><b>Entregas</b></div><div><b>Alertas</b></div><div><b>SLA</b></div><div><b>Auditoría</b></div><div><b>Reportes</b></div>
+      </div>
+      <div class="principle-line" aria-label="Principios de operación"><span>Autohospedado</span><span>Cuentas aisladas</span><span>Datos controlados</span><span>Sin Captain</span><span>CommunityOps</span><span>Historial explícito</span></div>
+    </section>
+
+    <section id="last-section" class="closing theme-light" data-nav-theme="light">
+      <div><h2 data-split="lines">La próxima conversación<br>ya viene en camino.</h2><p>Chatpukai ordena lo que pasa después.</p></div>
+      <a class="closing-link" href="#inicio">Volver a recorrer<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+    </section>
+    <div class="footer-reveal-space" aria-hidden="true"></div>
+  </main>
+
+  <footer id="footer" class="footer theme-dark">
+    <div class="footer-top"><span class="footer-wordmark">chatpukai</span><p>Conversaciones, flujos y operación.</p></div>
+    <div class="footer-grid"><div><b>Producto</b><a href="#superficies">Superficies</a><a href="#sistema">Sistema</a></div><div><b>Operación</b><a href="#operacion">Tres estados</a><a href="#prueba">Contextos reales</a></div><div><b>Principios</b><span>Autohospedado</span><span>CommunityOps</span></div></div>
+    <div class="footer-bottom"><small>Vista previa privada · datos sintéticos · sin proveedores reales</small><a href="#inicio">Arriba</a></div>
+  </footer>
+
+  <script defer src="vendor/gsap-3.15.0.min.js"></script>
+  <script defer src="vendor/ScrollTrigger-3.15.0.min.js"></script>
+  <script defer src="vendor/SplitText-3.15.0.min.js"></script>
+  <script defer src="vendor/lenis-1.3.29.min.js"></script>
+  <script defer src="vendor/swiper-12.2.0.min.js"></script>
+  <script defer src="vendor/splide-4.1.4.min.js"></script>
+  <script defer src="vendor/splide-auto-scroll-0.5.3.min.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
