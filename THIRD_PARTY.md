@@ -12,10 +12,11 @@ All dependencies are stored locally under `vendor/`; the page makes no runtime C
 | Splide | 4.1.4 | MIT | Module marquee |
 | Splide Auto Scroll | 0.5.3 | MIT | Continuous marquee motion |
 
-Fonts are self-hosted from Google Fonts under the SIL Open Font License:
+Fonts are self-hosted under the SIL Open Font License:
 
-- Newsreader
-- Geist
+- Inter and Inter Display (The Inter Project Authors)
 - Geist Mono
+
+Chatpukai logo, icons and brand colors come from the Chatpukai brand kit v1.0.
 
 Product screenshots are synthetic laboratory evidence from the private Chatpukai worktree. No Studio Huncho media, copy, fonts, or brand assets ship in this site.

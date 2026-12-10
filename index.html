@@ -3,13 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#0E1411">
   <meta name="description" content="Chatpukai reúne conversaciones, flujos, plantillas y operación de equipos en un mismo sistema.">
-  <title>Chatpukai — Operación sobre conversaciones</title>
+  <title>Chatpukai — Conversaciones que llegan lejos</title>
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chatpukai — Conversaciones que llegan lejos">
+  <meta property="og:description" content="Chatpukai reúne conversaciones, flujos, plantillas y operación de equipos en un mismo sistema.">
+  <meta property="og:image" content="https://chatpukai.gesuvik.lol/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-display-extrabold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/swiper-12.2.0.min.css">
   <link rel="stylesheet" href="vendor/splide-core-4.1.4.min.css">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="brand.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -19,7 +31,7 @@
     <div class="preloader-rows">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
-    <div class="preloader-brand">chatpukai</div>
+    <div class="preloader-brand"><svg class="cpk-iso" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 276 276"><path d="M70 28 H150 A50 50 0 0 1 200 78 V108 H178 Q168 108 168 118 Q168 126 175 131 L200 150 V158 A36 36 0 0 1 164 194 H88 L42 220 L50 190 A40 40 0 0 1 22 152 V76 A48 48 0 0 1 70 28 Z" fill="#19B36B"/><path d="M126 66 L146 80 L126 94" fill="none" stroke="#121A16" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path class="cpk-ray cpk-ray-1" d="M230 110 L247.85 91" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path class="cpk-ray cpk-ray-2" d="M233 129 H254" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path class="cpk-ray cpk-ray-3" d="M230 148 L247.85 167" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <output id="preloader-percent" class="preloader-percent">0</output>
   </div>
 
@@ -30,14 +42,14 @@
 
   <header id="site-nav" class="site-nav nav-on-dark">
     <div class="nav-inner">
-      <a class="wordmark" href="#inicio" aria-label="Chatpukai, inicio">chatpukai</a>
+      <a class="wordmark" href="#inicio" aria-label="Chatpukai, inicio"><svg class="cpk-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -78.05 616.24 120.30"><g transform="translate(-13.33 -93.01) scale(0.6057)"><path d="M70 28 H150 A50 50 0 0 1 200 78 V108 H178 Q168 108 168 118 Q168 126 175 131 L200 150 V158 A36 36 0 0 1 164 194 H88 L42 220 L50 190 A40 40 0 0 1 22 152 V76 A48 48 0 0 1 70 28 Z" fill="#19B36B"/><path d="M126 66 L146 80 L126 94" fill="none" stroke="#121A16" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 110 L247.85 91" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M233 129 H254" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 148 L247.85 167" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(169.95 0)"><path d="M29.20 1.17C43.80 1.17 54.15-7.81 54.49-20.41L38.23-20.41C37.60-15.38 34.52-12.16 29.54-12.16C23.29-12.16 19.58-17.33 19.58-25.78C19.58-34.23 23.24-39.40 29.54-39.40C34.52-39.40 37.74-36.23 38.28-31.30L54.49-31.30C53.76-43.95 43.55-52.73 29.20-52.73C13.23-52.73 2.54-41.80 2.54-25.78C2.54-9.72 13.23 1.17 29.20 1.17ZM74.82-28.03C74.82-35.06 78.24-38.33 83.56-38.33C88.88-38.33 91.96-35.01 91.96-28.91L91.96 0L108.76 0L108.76-32.42C108.76-45.12 102.21-52.69 91.03-52.69C83.46-52.69 78.29-49.27 74.82-43.60L74.82-72.75L58.02-72.75L58.02 0L74.82 0ZM130.40 0.88C137.68 0.88 142.32-1.66 145.39-7.23L145.59-7.23L145.59 0L161.99 0L161.99-34.72C161.99-46.09 153.74-52.69 138.75-52.69C123.81-52.69 115.36-46.04 114.63-34.86L130.26-34.86C130.60-38.38 133.48-40.63 138.17-40.63C142.61-40.63 145.34-38.53 145.34-35.45L145.34-35.21C145.34-32.13 141.97-31.40 132.75-30.62C121.76-29.74 112.73-25.98 112.73-14.40C112.73-4.15 120.10 0.88 130.40 0.88ZM135.53-10.11C131.43-10.11 128.64-12.01 128.64-15.19C128.64-18.55 131.87-20.41 136.36-21.09C140.51-21.78 143.68-22.41 145.49-23.24L145.49-18.55C145.49-13.48 141.14-10.11 135.53-10.11ZM200.34-51.56L189.74-51.56L189.74-65.63L172.90-65.63L172.90-51.56L164.11-51.56L164.11-38.57L172.90-38.57L172.90-14.50C172.90-4.49 178.46 0 190.82 0L200.34 0L200.34-12.99L194.53-12.99C190.77-12.99 189.74-14.01 189.74-17.33L189.74-38.57L200.34-38.57ZM203.58 20.41L220.38 20.41L220.38-7.67L220.57-7.67C223.26-1.95 228.33 1.12 235.12 1.12C248.65 1.12 257.39-9.57 257.39-25.88C257.39-41.65 248.30-52.69 235.27-52.69C228.58-52.69 223.50-50.05 220.42-44.82L220.18-44.82L220.18-51.56L203.58-51.56ZM230.38-12.30C224.04-12.30 219.69-17.63 219.69-25.88C219.69-34.03 224.04-39.31 230.38-39.31C236.59-39.31 240.39-34.28 240.39-25.88C240.39-17.38 236.59-12.30 230.38-12.30ZM278.89 1.12C286.65 1.12 291.88-2.44 295.29-8.35L295.29 0L311.89 0L311.89-51.56L295.10-51.56L295.10-23.54C295.10-16.50 291.68-13.23 286.36-13.23C281.04-13.23 277.96-16.55 277.96-22.66L277.96-51.56L261.16-51.56L261.16-19.14C261.16-6.45 267.71 1.12 278.89 1.12ZM317.77 0L334.57 0L334.57-15.33L338.13-19.48L351.27 0L370.65 0L350.63-29.05L369.82-51.56L350.44-51.56L334.76-33.25L334.57-33.25L334.57-72.75L317.77-72.75ZM386.83 0.88C394.10 0.88 398.74-1.66 401.82-7.23L402.01-7.23L402.01 0L418.42 0L418.42-34.72C418.42-46.09 410.17-52.69 395.18-52.69C380.24-52.69 371.79-46.04 371.06-34.86L386.68-34.86C387.02-38.38 389.90-40.63 394.59-40.63C399.04-40.63 401.77-38.53 401.77-35.45L401.77-35.21C401.77-32.13 398.40-31.40 389.17-30.62C378.19-29.74 369.15-25.98 369.15-14.40C369.15-4.15 376.53 0.88 386.83 0.88ZM391.96-10.11C387.85-10.11 385.07-12.01 385.07-15.19C385.07-18.55 388.29-20.41 392.79-21.09C396.94-21.78 400.11-22.41 401.92-23.24L401.92-18.55C401.92-13.48 397.57-10.11 391.96-10.11ZM424.29 0L441.09 0L441.09-51.56L424.29-51.56Z" fill="currentColor"/><circle cx="432.69" cy="-63.94" r="9.60" fill="#19B36B"/></g></svg></a>
       <nav class="nav-segment" aria-label="Principal">
         <a href="#producto">Producto</a>
         <a href="#superficies">Superficies</a>
         <a href="#sistema">Sistema</a>
         <a href="#operacion">Operación</a>
       </nav>
-      <a class="nav-cta" href="#producto"><span class="status-dot" aria-hidden="true"></span>Conocerlo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+      <a class="nav-cta" href="#producto"><span class="status-dot" aria-hidden="true"></span>Ver el producto<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span class="sr-only">Abrir menú</span></button>
     </div>
     <div id="mobile-menu" class="mobile-menu" hidden>
@@ -55,7 +67,7 @@
   <main id="inicio" class="page-shell">
     <section id="hero" class="hero theme-dark" aria-label="Presentación de Chatpukai" data-nav-theme="dark">
       <div id="hero-slider" class="hero-slider">
-        <article class="hero-slide is-active" data-slide="0" data-name="Creador de flujos in-app" data-copy="Diseña, simula y publica workflows deterministas para tus chats." data-thumb="assets/media/flow-board.webp">
+        <article class="hero-slide is-active" data-slide="0" data-name="Creador de flujos in‑app" data-copy="Diseña, simula y publica workflows deterministas para tus chats." data-thumb="assets/media/flow-board.webp">
           <div class="scene scene-flow">
             <div class="flow-stage-grid" aria-hidden="true"></div>
             <div class="flow-panel-back" aria-hidden="true"></div>
@@ -90,9 +102,10 @@
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-bottom">
+        <span class="hero-eyebrow"><svg class="cpk-iso-sm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 276 276"><path d="M70 28 H150 A50 50 0 0 1 200 78 V108 H178 Q168 108 168 118 Q168 126 175 131 L200 150 V158 A36 36 0 0 1 164 194 H88 L42 220 L50 190 A40 40 0 0 1 22 152 V76 A48 48 0 0 1 70 28 Z" fill="#19B36B"/><path d="M126 66 L146 80 L126 94" fill="none" stroke="#121A16" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 110 L247.85 91" fill="none" stroke="#F6F7F2" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M233 129 H254" fill="none" stroke="#F6F7F2" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 148 L247.85 167" fill="none" stroke="#F6F7F2" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>CRM conversacional<span class="eyebrow-more"> · WhatsApp, Instagram y más</span></span>
         <div class="hero-title-window">
           <div id="hero-title-track" class="hero-title-track">
-            <div class="hero-title-item"><h1>Creador de flujos in-app</h1><p>Diseña, simula y publica workflows deterministas para tus chats.</p></div>
+            <div class="hero-title-item"><h1>Creador de flujos in‑app</h1><p>Diseña, simula y publica workflows deterministas para tus chats.</p></div>
             <div class="hero-title-item"><h2>Plantillas y difusiones</h2><p>Administra tus plantillas de WhatsApp y lanza campañas en simples pasos.</p></div>
             <div class="hero-title-item"><h2>Trabajo medible</h2><p>Asignaciones, prioridades y tiempos de respuesta para observar el rendimiento de tu equipo.</p></div>
           </div>
@@ -125,34 +138,34 @@
 
       <div class="work-columns">
         <div class="work-column work-column-a">
-          <article class="work-card" data-cursor="VER SUPERFICIE" data-border="#5f9f74">
+          <article class="work-card" data-cursor="VER SUPERFICIE" data-border="#19B36B">
             <figure class="work-media media-flow"><img src="assets/media/flow-board.webp" alt="Constructor de flujos nativos" width="1800" height="1050"></figure>
             <div class="work-meta"><div><span>[FLUJOS NATIVOS]</span><span>[SIMULACIÓN]</span><span>[HISTORIAL]</span></div><b>OPERACIÓN PROPIA</b></div>
             <h3>Diseñá el recorrido. Probalo sin ejecutar. Publicalo cuando esté listo.</h3>
           </article>
-          <article class="work-card narrow" data-cursor="VER SUPERFICIE" data-border="#6872ab">
+          <article class="work-card narrow" data-cursor="VER SUPERFICIE" data-border="#93D6AB">
             <figure class="work-media media-work"><img src="assets/media/work-panel.webp" alt="Panel de trabajo y prioridades" width="1440" height="900"></figure>
             <div class="work-meta"><div><span>[ASIGNACIONES]</span><span>[PRIORIDAD]</span></div><b>TRABAJO DIARIO</b></div>
             <h3>Cada agente ve qué tiene abierto, qué espera respuesta y qué urge primero.</h3>
           </article>
-          <article class="work-card wide" data-cursor="VER SUPERFICIE" data-border="#3b7a57">
+          <article class="work-card wide" data-cursor="VER SUPERFICIE" data-border="#068B51">
             <figure class="work-media media-dark"><img src="assets/media/inbox-dark.webp" alt="Bandeja compartida en modo oscuro" width="1728" height="1050"></figure>
             <div class="work-meta"><div><span>[BANDEJA]</span><span>[EQUIPOS]</span><span>[CONTEXTO]</span></div><b>CLARO / OSCURO</b></div>
             <h3>La conversación, la ficha del contacto y las acciones del equipo permanecen juntas.</h3>
           </article>
         </div>
         <div class="work-column work-column-b">
-          <article class="work-card wide" data-cursor="VER SUPERFICIE" data-border="#3b7a57">
+          <article class="work-card wide" data-cursor="VER SUPERFICIE" data-border="#068B51">
             <figure class="work-media media-template"><img src="assets/media/templates-light.webp" alt="Editor de plantillas WhatsApp" width="1440" height="900"></figure>
             <div class="work-meta"><div><span>[WHATSAPP]</span><span>[PLANTILLAS]</span><span>[REVISIÓN]</span></div><b>PROTEGIDO</b></div>
             <h3>Modera el contenido de tus redes sociales, atiende casos aislados.</h3>
           </article>
-          <article class="work-card" data-cursor="VER SUPERFICIE" data-border="#5f9f74">
+          <article class="work-card" data-cursor="VER SUPERFICIE" data-border="#19B36B">
             <figure class="work-media media-analytics"><img src="assets/media/analytics.webp" alt="Analítica de agentes y conversaciones" width="1440" height="900"></figure>
             <div class="work-meta"><div><span>[ANALÍTICA]</span><span>[AGENTES]</span></div><b>7 DÍAS</b></div>
             <h3>Mensajes, conversaciones y distribución del trabajo sin salir de la bandeja.</h3>
           </article>
-          <article class="work-card narrow" data-cursor="VER SUPERFICIE" data-border="#6872ab">
+          <article class="work-card narrow" data-cursor="VER SUPERFICIE" data-border="#93D6AB">
             <figure class="work-media media-reports"><img src="assets/media/reports.webp" alt="Reportes operativos" width="1728" height="1050"></figure>
             <div class="work-meta"><div><span>[REPORTES]</span><span>[SLA]</span><span>[CUENTAS]</span></div><b>COMMUNITYOPS</b></div>
             <h3>El estado operativo se vuelve revisable, con límites y pendientes explícitos.</h3>
@@ -239,9 +252,9 @@
   </main>
 
   <footer id="footer" class="footer theme-dark">
-    <div class="footer-top"><span class="footer-wordmark">chatpukai</span><p>Conversaciones, flujos y operación.</p></div>
+    <div class="footer-top"><span class="footer-wordmark" role="img" aria-label="Chatpukai"><svg class="cpk-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -78.05 616.24 120.30"><g transform="translate(-13.33 -93.01) scale(0.6057)"><path d="M70 28 H150 A50 50 0 0 1 200 78 V108 H178 Q168 108 168 118 Q168 126 175 131 L200 150 V158 A36 36 0 0 1 164 194 H88 L42 220 L50 190 A40 40 0 0 1 22 152 V76 A48 48 0 0 1 70 28 Z" fill="#19B36B"/><path d="M126 66 L146 80 L126 94" fill="none" stroke="#121A16" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 110 L247.85 91" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M233 129 H254" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 148 L247.85 167" fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(169.95 0)"><path d="M29.20 1.17C43.80 1.17 54.15-7.81 54.49-20.41L38.23-20.41C37.60-15.38 34.52-12.16 29.54-12.16C23.29-12.16 19.58-17.33 19.58-25.78C19.58-34.23 23.24-39.40 29.54-39.40C34.52-39.40 37.74-36.23 38.28-31.30L54.49-31.30C53.76-43.95 43.55-52.73 29.20-52.73C13.23-52.73 2.54-41.80 2.54-25.78C2.54-9.72 13.23 1.17 29.20 1.17ZM74.82-28.03C74.82-35.06 78.24-38.33 83.56-38.33C88.88-38.33 91.96-35.01 91.96-28.91L91.96 0L108.76 0L108.76-32.42C108.76-45.12 102.21-52.69 91.03-52.69C83.46-52.69 78.29-49.27 74.82-43.60L74.82-72.75L58.02-72.75L58.02 0L74.82 0ZM130.40 0.88C137.68 0.88 142.32-1.66 145.39-7.23L145.59-7.23L145.59 0L161.99 0L161.99-34.72C161.99-46.09 153.74-52.69 138.75-52.69C123.81-52.69 115.36-46.04 114.63-34.86L130.26-34.86C130.60-38.38 133.48-40.63 138.17-40.63C142.61-40.63 145.34-38.53 145.34-35.45L145.34-35.21C145.34-32.13 141.97-31.40 132.75-30.62C121.76-29.74 112.73-25.98 112.73-14.40C112.73-4.15 120.10 0.88 130.40 0.88ZM135.53-10.11C131.43-10.11 128.64-12.01 128.64-15.19C128.64-18.55 131.87-20.41 136.36-21.09C140.51-21.78 143.68-22.41 145.49-23.24L145.49-18.55C145.49-13.48 141.14-10.11 135.53-10.11ZM200.34-51.56L189.74-51.56L189.74-65.63L172.90-65.63L172.90-51.56L164.11-51.56L164.11-38.57L172.90-38.57L172.90-14.50C172.90-4.49 178.46 0 190.82 0L200.34 0L200.34-12.99L194.53-12.99C190.77-12.99 189.74-14.01 189.74-17.33L189.74-38.57L200.34-38.57ZM203.58 20.41L220.38 20.41L220.38-7.67L220.57-7.67C223.26-1.95 228.33 1.12 235.12 1.12C248.65 1.12 257.39-9.57 257.39-25.88C257.39-41.65 248.30-52.69 235.27-52.69C228.58-52.69 223.50-50.05 220.42-44.82L220.18-44.82L220.18-51.56L203.58-51.56ZM230.38-12.30C224.04-12.30 219.69-17.63 219.69-25.88C219.69-34.03 224.04-39.31 230.38-39.31C236.59-39.31 240.39-34.28 240.39-25.88C240.39-17.38 236.59-12.30 230.38-12.30ZM278.89 1.12C286.65 1.12 291.88-2.44 295.29-8.35L295.29 0L311.89 0L311.89-51.56L295.10-51.56L295.10-23.54C295.10-16.50 291.68-13.23 286.36-13.23C281.04-13.23 277.96-16.55 277.96-22.66L277.96-51.56L261.16-51.56L261.16-19.14C261.16-6.45 267.71 1.12 278.89 1.12ZM317.77 0L334.57 0L334.57-15.33L338.13-19.48L351.27 0L370.65 0L350.63-29.05L369.82-51.56L350.44-51.56L334.76-33.25L334.57-33.25L334.57-72.75L317.77-72.75ZM386.83 0.88C394.10 0.88 398.74-1.66 401.82-7.23L402.01-7.23L402.01 0L418.42 0L418.42-34.72C418.42-46.09 410.17-52.69 395.18-52.69C380.24-52.69 371.79-46.04 371.06-34.86L386.68-34.86C387.02-38.38 389.90-40.63 394.59-40.63C399.04-40.63 401.77-38.53 401.77-35.45L401.77-35.21C401.77-32.13 398.40-31.40 389.17-30.62C378.19-29.74 369.15-25.98 369.15-14.40C369.15-4.15 376.53 0.88 386.83 0.88ZM391.96-10.11C387.85-10.11 385.07-12.01 385.07-15.19C385.07-18.55 388.29-20.41 392.79-21.09C396.94-21.78 400.11-22.41 401.92-23.24L401.92-18.55C401.92-13.48 397.57-10.11 391.96-10.11ZM424.29 0L441.09 0L441.09-51.56L424.29-51.56Z" fill="currentColor"/><circle cx="432.69" cy="-63.94" r="9.60" fill="#19B36B"/></g></svg></span><p>Conversaciones, flujos y operación.</p></div>
     <div class="footer-grid"><div><b>Producto</b><a href="#superficies">Superficies</a><a href="#sistema">Sistema</a></div><div><b>Operación</b><a href="#operacion">Tres estados</a><a href="#prueba">Contextos reales</a></div><div><b>Principios</b><span>Autohospedado</span><span>CommunityOps</span></div></div>
-    <div class="footer-bottom"><small>Vista previa privada · datos sintéticos · sin proveedores reales</small><a href="#inicio">Arriba</a></div>
+    <div class="footer-bottom"><small>Vista previa · datos sintéticos · sin proveedores reales</small><small class="footer-made"><i aria-hidden="true"></i>Hecho en Paraguay</small><a href="#inicio">Arriba</a></div>
   </footer>
 
   <script defer src="vendor/gsap-3.15.0.min.js"></script>

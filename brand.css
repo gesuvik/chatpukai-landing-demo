@@ -1,0 +1,204 @@
+/* Chatpukai — capa de marca v1.0
+   Se carga después de app.css. Reemplaza la paleta Slytherin y la tipografía editorial
+   (Newsreader/Geist) por la identidad oficial: Inter Display + Inter, tinta, papel y verde sapukái. */
+
+@font-face{font-family:"Inter Display";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/inter-display-extrabold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-variable.woff2) format("woff2")}
+
+:root{
+  /* marca */
+  --cpk-green:#19B36B;
+  --cpk-ink:#121A16;
+  --cpk-paper:#F6F7F2;
+  --cpk-green-50:#E8FDEE;--cpk-green-100:#D8F5E2;--cpk-green-200:#BBE7CA;--cpk-green-300:#93D6AB;
+  --cpk-green-400:#5EC388;--cpk-green-600:#068B51;--cpk-green-700:#017040;--cpk-green-800:#005730;--cpk-green-900:#004123;
+  --cpk-n-300:#CAD4CF;--cpk-n-400:#A1AAA5;--cpk-n-500:#7D8681;--cpk-n-600:#636B67;--cpk-n-700:#4A524E;--cpk-n-800:#333A36;--cpk-n-900:#212825;
+  --cpk-display:"Inter Display",Inter,system-ui,sans-serif;
+  --cpk-sans:Inter,system-ui,sans-serif;
+
+  /* variables de app.css re-mapeadas a la marca */
+  --black:#0E1411;
+  --near-black:#0A0F0C;
+  --white:var(--cpk-paper);
+  --paper:var(--cpk-paper);
+  --ivory:var(--cpk-green-50);
+  --ink:var(--cpk-ink);
+  --muted:var(--cpk-n-500);
+  --slytherin-deep:var(--cpk-green-800);
+  --slytherin-green:var(--cpk-green-600);
+  --slytherin-bright:var(--cpk-green);
+  --slytherin-pale:var(--cpk-green-300);
+  --slytherin-muted:var(--cpk-n-500);
+  --purple:var(--cpk-green-300);
+}
+
+html,body{font-family:var(--cpk-sans);font-feature-settings:"cv11","ss01"}
+body{background:var(--black)}
+::selection{color:var(--cpk-ink);background:var(--cpk-green)}
+
+/* ---------- Tipografía: Newsreader → Inter Display ---------- */
+:is(.statement h2,.work-intro h2,.system-copy h2,.process-heading h2,.proof-heading h2,.breadth-head h2,.closing h2,
+    .hero-title-item h1,.hero-title-item h2,.phase-left h3,.system-list li,.module-marquee .splide__slide,
+    .hero-next strong,.metric-float strong,.proof-poster span,.mobile-menu a,.preloader-percent){
+  font-family:var(--cpk-display);font-weight:800;font-style:normal;
+}
+:is(.statement h2,.work-intro h2,.system-copy h2,.process-heading h2,.proof-heading h2,.breadth-head h2,.closing h2){
+  letter-spacing:-.045em;line-height:.98;
+}
+.statement h2{font-size:clamp(3rem,5.6vw,5.6rem)}
+.work-intro h2{font-size:clamp(2.8rem,4.6vw,4.7rem)}
+.system-copy h2,.breadth-head h2,.proof-heading h2{font-size:clamp(2.9rem,4.6vw,4.7rem)}
+.process-heading h2,.closing h2{font-size:clamp(3.2rem,5.6vw,5.6rem)}
+@media (min-width:768px){.hero-bottom{width:min(46rem,62vw)}}
+.hero-title-item h1,.hero-title-item h2{letter-spacing:-.045em;line-height:.95;font-size:clamp(2.4rem,3.7vw,3.7rem)}
+.hero-next strong{font-size:1.25rem;letter-spacing:-.03em;line-height:1.05}
+.phase-left h3{letter-spacing:-.045em}
+.system-list li{letter-spacing:-.04em;font-size:clamp(2.1rem,3.5vw,3.5rem)}
+.module-marquee .splide__slide{letter-spacing:-.04em;color:var(--cpk-n-600)}
+.work-card h3,.phase-panel>p,.proof-content strong{font-family:var(--cpk-sans);font-weight:500;letter-spacing:-.035em}
+.proof-heading h2{color:var(--cpk-paper)}
+.mobile-menu a{letter-spacing:-.04em}
+
+/* énfasis: verde de marca, sin itálica */
+:is(.statement h2,.system-copy h2) em{font-style:normal;font-weight:800;color:var(--cpk-green)}
+
+/* etiquetas técnicas: Geist Mono se queda como acento de producto */
+.nav-segment a,.nav-cta,.text-link,.work-meta,.closing-link,.footer-grid b,.footer-bottom,.principle-line,.module-grid b,.module-grid span{letter-spacing:.02em}
+
+/* ---------- Navegación ---------- */
+.site-nav{transition:color .3s ease,opacity .4s ease,transform .4s ease,background-color .3s ease,backdrop-filter .3s ease}
+.site-nav.is-scrolled{background:color-mix(in srgb,var(--black) 72%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);padding-bottom:1.1rem}
+.site-nav.is-scrolled.nav-on-light{background:color-mix(in srgb,var(--cpk-paper) 78%,transparent)}
+.nav-inner{align-items:center}
+.wordmark{display:block;font:inherit;line-height:0}
+.wordmark svg{height:clamp(1.85rem,2.3vw,2.2rem);width:auto;overflow:visible}
+.nav-segment{border-radius:999px;background:color-mix(in srgb,var(--cpk-paper) 10%,transparent);color:inherit;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 16%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-on-light .nav-segment{background:color-mix(in srgb,var(--cpk-ink) 5%,transparent)}
+.nav-segment a{opacity:.7;padding:.82rem 1rem .78rem}
+.nav-segment a:is(:hover,:focus-visible){opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
+.nav-cta{border-radius:999px;background:var(--cpk-green);color:var(--cpk-ink);padding:.68rem .95rem .68rem .85rem;
+  transition:transform .2s var(--ease-out),box-shadow .2s ease}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 .6rem 1.6rem -.6rem color-mix(in srgb,var(--cpk-green) 70%,transparent)}
+.status-dot{background:var(--cpk-ink);position:relative}
+.status-dot::after{content:"";position:absolute;inset:-.22rem;border-radius:50%;border:1.5px solid var(--cpk-ink);opacity:0;animation:cpk-ping 2.4s var(--ease-out) infinite}
+@keyframes cpk-ping{0%{transform:scale(.6);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
+.mobile-menu{background:var(--black)}
+
+/* ---------- Preloader: el isotipo pega el sapukái ---------- */
+.preloader{background:var(--black)}
+.preloader-rows span{background:var(--black);border-inline-end-color:color-mix(in srgb,var(--cpk-paper) 5%,transparent)}
+.preloader-brand{inset:0;top:0;left:0;display:grid;place-items:center;font:inherit;color:var(--cpk-paper)}
+.preloader-brand svg{width:clamp(7rem,13vw,10.5rem);height:auto;overflow:visible}
+.preloader-brand .cpk-ray{opacity:0;animation:cpk-shout 1.05s var(--ease-out) infinite}
+.preloader-brand .cpk-ray-1{animation-delay:.08s}.preloader-brand .cpk-ray-2{animation-delay:0s}.preloader-brand .cpk-ray-3{animation-delay:.16s}
+@keyframes cpk-shout{0%{opacity:0;transform:translateX(-14px)}35%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateX(8px)}}
+.preloader-percent{color:var(--cpk-green);letter-spacing:-.05em;font-size:clamp(5rem,10vw,8.5rem)}
+.preloader-percent::after{content:"%";font-size:.38em;letter-spacing:0;margin-left:.08em;vertical-align:.95em;color:var(--cpk-n-500)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--black)}
+.hero-scrim{background:linear-gradient(180deg,rgba(14,20,17,0) 30%,rgba(14,20,17,.92))}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;margin-bottom:1.1rem;padding:.45rem .8rem .45rem .5rem;border-radius:999px;
+  color:var(--cpk-paper);background:color-mix(in srgb,var(--cpk-paper) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cpk-paper) 16%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 .7rem/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.hero-eyebrow svg{width:1.25rem;height:1.25rem;overflow:visible}
+.hero-dot{border-radius:2px}
+.hero-dot.is-active{background:var(--cpk-green)}
+.hero-prev{background:color-mix(in srgb,var(--black) 55%,transparent);border-radius:0 .6rem .6rem 0}
+.next-thumb{border-radius:.6rem}
+.scene-flow{background:var(--black)}
+.flow-stage-grid{background-image:linear-gradient(var(--cpk-green-700) 1px,transparent 0),linear-gradient(90deg,var(--cpk-green-700) 1px,transparent 0)}
+.flow-panel-back{background:var(--cpk-green-900);border-radius:1rem}
+.flow-board{border-radius:.9rem}
+.flow-node-ghost{border-radius:.5rem;border-color:color-mix(in srgb,var(--cpk-green) 70%,transparent);background:color-mix(in srgb,var(--black) 92%,transparent)}
+.cable-a{border-color:var(--cpk-green)}
+.cable-b{border-color:var(--cpk-green-800)}
+.scene-template{background:var(--cpk-green-900)}
+.screen-shell{border-radius:1rem}
+.ring-a{border-color:color-mix(in srgb,var(--cpk-green-800) 95%,transparent)}
+.ring-b{border-color:color-mix(in srgb,var(--cpk-green) 90%,transparent)}
+.template-ribbon{background:var(--black)}
+.template-chip{border-radius:999px;background:var(--cpk-green);color:var(--cpk-ink)}
+.chip-two{background:var(--cpk-paper)}
+.scene-analytics{background:var(--cpk-paper)}
+.analytics-shell{border-color:var(--cpk-ink);border-radius:1.1rem}
+.analytics-bars span{background:var(--cpk-green);border-top-color:var(--cpk-ink);border-radius:.4rem .4rem 0 0}
+.analytics-orbit{border-color:color-mix(in srgb,var(--cpk-green-700) 45%,transparent)}
+.metric-float{border-radius:1rem;background:var(--cpk-ink)}
+.metric-float strong{letter-spacing:-.04em}
+.metric-two{background:var(--cpk-green);color:var(--cpk-ink)}
+
+/* ---------- Secciones ---------- */
+.work-media{border-radius:1.1rem;background:#E9EDE9}
+.work-media:after{border-radius:inherit}
+.work-meta b{color:var(--cpk-green-700)}
+.system-section,.phase-panel{background-color:var(--black)}
+.system-visuals{border-radius:1.25rem}
+.system-caption{border-radius:.7rem;background:color-mix(in srgb,var(--black) 90%,transparent)}
+.system-caption span{color:var(--cpk-green)}
+.moving-marker{border-radius:50%;width:.8rem;height:.8rem;box-shadow:0 0 0 .35rem color-mix(in srgb,var(--cpk-green) 22%,transparent)}
+.phase-panel{border-top-color:var(--cpk-n-900)}
+.phase-left>span{color:var(--cpk-green);opacity:1}
+.phase-left figure{border-radius:.9rem}
+
+.proof-card{border-radius:1.4rem;border-color:var(--cpk-n-900);background:var(--near-black)}
+.proof-poster{border-radius:1rem}
+.proof-poster span{letter-spacing:-.05em}
+.proof-poster i{font-family:var(--cpk-display);font-style:normal;font-weight:800;letter-spacing:-.04em;font-size:1.7rem}
+.poster-sorteos{background:var(--cpk-green-800);color:var(--cpk-paper)}
+.poster-equip{background:var(--cpk-paper);color:var(--cpk-ink)}
+.poster-motors{background:var(--cpk-green);color:var(--cpk-ink)}
+.poster-sales{background:var(--cpk-green-200);color:var(--cpk-ink)}
+.poster-ops{background:var(--cpk-n-800);color:var(--cpk-paper)}
+.proof-content mark{border-radius:999px;background:var(--cpk-green);color:var(--cpk-ink)}
+.proof-controls button{border-radius:999px;border-color:var(--cpk-n-800);background:var(--near-black)}
+.proof-controls button:hover{background:var(--cpk-n-900)}
+
+.module-marquee .splide__slide:after{width:.62em;height:.62em;margin:0 0 .04em 3.2rem;transform:none;background:url(assets/brand/isotipo-oscuro.svg) center/contain no-repeat}
+.module-grid{border-color:var(--cpk-n-900);border-radius:1.25rem;overflow:hidden}
+.module-grid>div{border-color:var(--cpk-n-900);background:var(--near-black)}
+.module-grid>div:hover{background:color-mix(in srgb,var(--cpk-green) 14%,var(--near-black))}
+.module-grid b{color:var(--cpk-n-300)}
+.principle-line{border-top-color:var(--cpk-n-900);color:var(--cpk-n-500)}
+
+.closing{background:var(--cpk-paper)}
+.closing-link{padding:.95rem 1.2rem .95rem 1.3rem;border-radius:999px;background:var(--cpk-ink);color:var(--cpk-paper);transition:transform .2s var(--ease-out)}
+.closing-link:hover{transform:translateY(-2px)}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--black)}
+.footer-wordmark{display:block;font:inherit;line-height:0;color:var(--cpk-paper)}
+.footer-wordmark svg{width:clamp(16rem,46vw,40rem);height:auto}
+.footer-grid b{color:var(--cpk-green)}
+.footer-grid :is(a,span){color:var(--cpk-n-400)}
+.footer-grid a:hover{color:var(--cpk-paper)}
+.footer-bottom{border-top-color:var(--cpk-n-900);color:var(--cpk-n-500)}
+.footer-made{display:inline-flex;align-items:center;gap:.45rem}
+.footer-made i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--cpk-green)}
+
+/* ---------- Scrollbar / foco ---------- */
+*{scrollbar-color:var(--cpk-green-700) var(--near-black)}
+::-webkit-scrollbar-track{background:var(--near-black)}
+::-webkit-scrollbar-thumb{background:var(--cpk-green-700)}
+.skip-link{background:var(--cpk-green);color:var(--cpk-ink)}
+
+@media (max-width:991px){
+  .wordmark svg{height:1.85rem}
+}
+@media (max-width:767px){
+  .wordmark svg{height:1.65rem}
+  .hero-eyebrow{margin-bottom:.8rem;font-size:.62rem}
+  .eyebrow-more{display:none}
+  .statement h2,.work-intro h2,.system-copy h2,.process-heading h2,.proof-heading h2,.breadth-head h2,.closing h2{font-size:2.75rem}
+  .hero-title-item h1,.hero-title-item h2{font-size:2.3rem}
+  .system-list li{font-size:1.9rem}
+  .footer-wordmark svg{width:min(19rem,82vw)}
+}
+@media (max-width:390px){
+  .statement h2,.work-intro h2,.system-copy h2,.process-heading h2,.proof-heading h2,.breadth-head h2,.closing h2{font-size:2.4rem}
+  .hero-title-item h1,.hero-title-item h2{font-size:1.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .status-dot::after,.preloader-brand .cpk-ray{animation:none!important;opacity:1}
+}

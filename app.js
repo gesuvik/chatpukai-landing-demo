@@ -270,7 +270,7 @@
     all('.work-card').forEach(card => {
       const media = card.querySelector('.work-media');
       const image = card.querySelector('img');
-      card.style.setProperty('--card-border', card.dataset.border || '#5f9f74');
+      card.style.setProperty('--card-border', card.dataset.border || '#19B36B');
       card.addEventListener('mouseenter', () => media?.classList.add('is-hovered'));
       card.addEventListener('mouseleave', () => media?.classList.remove('is-hovered'));
       if (!hasGsap || state.reducedMotion || !image) return;
@@ -351,6 +351,10 @@
   }
 
   function initNavThemes() {
+    const navEl = byId('site-nav');
+    const markScrolled = () => navEl?.classList.toggle('is-scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', markScrolled, { passive: true });
+    markScrolled();
     if (!hasGsap) return;
     all('[data-nav-theme]').forEach(section => {
       const theme = section.dataset.navTheme;
