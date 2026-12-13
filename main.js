@@ -25,6 +25,8 @@
   window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arts = [...document.querySelectorAll('svg.art')];
+  if (reduced) arts.forEach((svg) => svg.pauseAnimations?.());
 
   // Scrollytelling: the step in the middle of the screen picks the screenshot on the sticky stage.
   const steps = [...document.querySelectorAll('.scrolly-step')];
@@ -205,6 +207,18 @@
   document.querySelectorAll('main .shot:not(.shot-hero):not(.stage-shot), .chat-demo, .demo-form').forEach((el) => tag(el, 'shot'));
   document.querySelectorAll('.ticks').forEach((el) => tag(el, 'draw'));
 
+  // Drawings: draw in when their section arrives; SMIL loops only run while on screen.
+  const artIo = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const svg = entry.target;
+      if (entry.isIntersecting) { svg.classList.add('is-in'); svg.unpauseAnimations?.(); } else svg.pauseAnimations?.();
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('svg.art').forEach((svg) => {
+    if (svg.getBoundingClientRect().top < vh() * 0.9) svg.classList.add('is-in');
+    artIo.observe(svg);
+  });
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -258,7 +272,7 @@
   // Scroll-linked: hero screenshot flattens as you scroll, ghosts drift, chapter progress fills.
   const shot = document.querySelector('.shot-hero');
   const stage = document.querySelector('.hero-stage');
-  const ghosts = [...document.querySelectorAll('.ghost')];
+  const ghosts = [...document.querySelectorAll('.ghost, .art-faq, .art-plane, .art-informes')];
   const product = document.getElementById('producto');
   const progress = document.querySelector('.chapter-progress');
   let ticking = false;
@@ -272,7 +286,7 @@
       shot.style.setProperty('--sc', (0.94 + 0.06 * p).toFixed(4));
     }
     ghosts.forEach((g) => {
-      const r = g.parentElement.getBoundingClientRect();
+      const r = g.closest('section').getBoundingClientRect();
       if (r.bottom < 0 || r.top > h) return;
       const centre = (r.top + r.height / 2 - h / 2) / h;
       g.style.setProperty('--py', `${(centre * -90).toFixed(1)}px`);
