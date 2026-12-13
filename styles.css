@@ -281,6 +281,8 @@ kbd {
 .made-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; }
 .flag { display: inline-block; font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-size: .78em; letter-spacing: 0; transform: translateY(-.08em); }
 .made-copy .lead { color: var(--muted); }
+.made-copy .made-name { margin-bottom: 18px; color: var(--ink-text); }
+.made-name em { font-style: normal; font-weight: 600; color: var(--green); }
 .made-by { margin-top: 24px; font-size: 15px; color: var(--muted); }
 .made-by a { color: var(--ink-text); font-weight: 600; }
 
