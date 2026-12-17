@@ -1,6 +1,7 @@
-// Chatpukai landing: header state, mobile menu, chapter navigation and the demo request form.
+// Chatpukai landing: header state, mobile menu, chapter navigation and the free trial request form.
 (() => {
   const CONTACT_EMAIL = 'services@servcontec.com';
+  const SALES_WHATSAPP = '595981143697';
 
   // Header border once the page scrolls.
   const header = document.getElementById('site-header');
@@ -76,15 +77,16 @@
     chapters.forEach((chapter) => observer.observe(chapter));
   }
 
-  // Demo request: validate, then open the visitor's mail app with the message ready.
-  const form = document.getElementById('demo-form');
+  // Free trial request: validate, then open the visitor's mail app with the message ready (or send it by WhatsApp).
+  const form = document.getElementById('trial-form');
   if (!form) return;
   form.noValidate = true;
   const out = document.getElementById('f-out');
   const done = document.getElementById('form-done');
   const fields = [
     { input: form.elements.nombre, error: document.getElementById('e-nombre'), valid: (v) => v.trim().length > 1 },
-    { input: form.elements.negocio, error: document.getElementById('e-negocio'), valid: (v) => v.trim().length > 1 },
+    { input: form.elements.empresa, error: document.getElementById('e-empresa'), valid: (v) => v.trim().length > 1 },
+    { input: form.elements.rubro, error: document.getElementById('e-rubro'), valid: (v) => v.trim().length > 1 },
     { input: form.elements.whatsapp, error: document.getElementById('e-tel'), valid: (v) => v.replace(/\D/g, '').length >= 6 },
     { input: form.elements.equipo, error: document.getElementById('e-equipo'), valid: (v) => v !== '' },
   ];
@@ -109,22 +111,20 @@
     const firstInvalid = fields[results.indexOf(false)];
     if (firstInvalid) { firstInvalid.input.focus(); return; }
     const data = new FormData(form);
-    const canales = data.getAll('canales');
-    const negocio = data.get('negocio').trim();
+    const empresa = data.get('empresa').trim();
     const lines = [
-      'Hola, quiero ver una demo de Chatpukai.',
+      'Hola, quiero probar Chatpukai gratis.',
       '',
       `Nombre: ${data.get('nombre').trim()}`,
-      `Negocio: ${negocio}`,
-      `WhatsApp: ${data.get('whatsapp').trim()}`,
+      `Empresa: ${empresa}`,
+      `Rubro: ${data.get('rubro').trim()}`,
+      `WhatsApp o teléfono: ${data.get('whatsapp').trim()}`,
       `Personas que atienden los chats: ${data.get('equipo')}`,
-      `Nos escriben por: ${canales.length ? canales.join(', ') : 'sin indicar'}`,
     ];
-    const extra = data.get('mensaje').trim();
-    if (extra) lines.push('', extra);
     message = lines.join('\n');
-    out.value = `Para: ${CONTACT_EMAIL}\nAsunto: Demo de Chatpukai para ${negocio}\n\n${message}`;
-    const subject = `Demo de Chatpukai para ${negocio}`;
+    const subject = `Prueba gratuita de Chatpukai para ${empresa}`;
+    out.value = `Para: ${CONTACT_EMAIL}\nAsunto: ${subject}\n\n${message}`;
+    document.getElementById('send-wa').href = `https://wa.me/${SALES_WHATSAPP}?text=${encodeURIComponent(message)}`;
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     done.hidden = false;
     done.focus();
@@ -197,11 +197,12 @@
     splitWords(h);
     h.dataset.r = 'words';
   });
-  document.querySelectorAll('.chapter-head .lead, .split-copy .lead, .onboarding-head .lead, .made-copy, .statement-copy, .faq-head p, .cta-copy .lead, .cta-alt').forEach((el) => tag(el));
+  document.querySelectorAll('.chapter-head .lead, .split-copy .lead, .onboarding-head .lead, .made-copy, .statement-copy, .faq-head p, .cta-copy .lead, .cta-contact, .plans-foot').forEach((el) => tag(el));
   document.querySelectorAll('.facts-row').forEach((row) => [...row.children].forEach((col, i) => tag(col, 'up', i + 1)));
   document.querySelectorAll('.facts').forEach((list) => [...list.children].forEach((row, i) => tag(row, 'up', i + 2)));
   document.querySelectorAll('.scrolly-stage').forEach((el) => tag(el, 'shot'));
   document.querySelectorAll('.spec > div').forEach((col, i) => tag(col, 'up', i));
+  document.querySelectorAll('.plans > li').forEach((card, i) => tag(card, 'up', i + 1));
   document.querySelectorAll('.steps > li').forEach((li, i) => tag(li, 'up', i * 2));
   document.querySelectorAll('.faq-list details').forEach((d, i) => tag(d, 'up', i));
   document.querySelectorAll('main .shot:not(.shot-hero):not(.stage-shot), .chat-demo, .demo-form').forEach((el) => tag(el, 'shot'));
