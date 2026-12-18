@@ -197,7 +197,7 @@
     splitWords(h);
     h.dataset.r = 'words';
   });
-  document.querySelectorAll('.chapter-head .lead, .split-copy .lead, .onboarding-head .lead, .made-copy, .statement-copy, .faq-head p, .cta-copy .lead, .cta-contact, .plans-foot').forEach((el) => tag(el));
+  document.querySelectorAll('.chapter-head .lead, .split-copy .lead, .onboarding-head .lead, .made-copy, .statement-copy, .faq-head p, .cta-copy .lead, .cta-contact, .plans-foot, .preflight').forEach((el) => tag(el));
   document.querySelectorAll('.facts-row').forEach((row) => [...row.children].forEach((col, i) => tag(col, 'up', i + 1)));
   document.querySelectorAll('.facts').forEach((list) => [...list.children].forEach((row, i) => tag(row, 'up', i + 2)));
   document.querySelectorAll('.scrolly-stage').forEach((el) => tag(el, 'shot'));
